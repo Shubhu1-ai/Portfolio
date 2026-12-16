@@ -657,9 +657,6 @@
   .proj-card p{ color:#33424E; margin-top:12px; font-size:0.95rem; }
   .tag-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:18px; }
   .tag{ font-family:'IBM Plex Mono',monospace; font-size:0.68rem; border:1px solid var(--line); padding:4px 8px; color:var(--slate); }
-  .proj-links{ margin-top:16px; display:flex; gap:16px; }
-  .proj-links a{ font-family:'IBM Plex Mono',monospace; font-size:0.78rem; text-decoration:none; border-bottom:1px solid var(--ink); }
-  .proj-links a:hover{ color:var(--amber); border-color:var(--amber); }
   .corner{ position:absolute; width:14px; height:14px; border-color:var(--amber); border-style:solid; border-width:0; opacity:0; transition:opacity .15s; }
   .proj-card:hover .corner{ opacity:1; }
   .corner.tl{ top:8px; left:8px; border-top-width:2px; border-left-width:2px; }
@@ -1554,7 +1551,6 @@
   .proj-card .dwg, .proj-card p, .tag, .exp-body ul, .skill-groups h3{ color:var(--slate); }
   .proj-card p, .exp-body ul{ color:#c2c2c2; }
   .tag, .pill{ border-color:var(--line); color:#c2c2c2; background:rgba(7,7,7,0.2); }
-  .proj-links a{ border-color:rgba(245,245,245,0.5); }
 
   /* Experience Cards: Fully Visible, High-Contrast & Adaptive across all devices */
   .exp-card{
@@ -2417,31 +2413,6 @@
   const researchData = {
     en: [
       {
-        "title": "3DEXPERIENCE PLM Hackathon",
-        "desc": "I built a Python tool that reconstructs an electric drive assembly’s bill of materials from a 3DEXPERIENCE XML export. Engineers can select a part to see which assemblies a design change would affect and calculate assembly mass.",
-        "image": "./Project/plm-edrive.png",
-        "alt": "Cutaway rendering of the electric drive assembly.",
-        "tags": [
-          "3DEXPERIENCE",
-          "PLM",
-          "Python",
-          "Streamlit"
-        ],
-        "repo": "https://github.com/Shubhu1-ai/PLM_Hackathon"
-      },
-      {
-        "title": "Robotics Industry Impact",
-        "desc": "I built a Power BI dashboard using sample data from 2015–2023 to compare robot adoption across manufacturing, healthcare and logistics. It shows how productivity, cost savings and workforce training varied by industry.",
-        "image": "./Project/robotics-impact.png",
-        "alt": "Power BI chart showing the share of robots adopted by each industry.",
-        "tags": [
-          "Power BI",
-          "Data analytics",
-          "Robotics"
-        ],
-        "repo": "https://github.com/Shubhu1-ai/data-analytics-dashboards/tree/main/robotics-industry-impact"
-      },
-      {
         "title": "VisionFleet – Multi-Robot Path Planning (In progress)",
         "desc": "I’m developing a warehouse simulation that turns a webcam or video feed into a top-down occupancy grid. YOLO11n detects objects on the tabletop, and four simulated robots use A* to plan routes around them. When another robot blocks a route, they wait or replan.",
         "alt": "Four simulated robots following colour-coded paths around obstacles on a tabletop.",
@@ -2455,23 +2426,17 @@
         "image": "./Project/VisionFleet.webp"
       },
       {
-        "title": "Human–Pump Assembly: Digital Ergonomics",
-        "desc": "I modelled a manual pump assembly task in DELMIA Ergonomics at Work, from entering the workstation to fastening four screws and returning the drill. The simulation comprised 14 activities over 186.38 seconds. With a 2.5 kg hand load, the assessed loaded postures scored 7/7 on RULA, compared with 4/7 for the unloaded push-button reach. The loaded postures warranted further investigation.",
-        "tags": [
-          "Completed simulation",
-          "DELMIA",
-          "RULA"
+        title: "Automated 3D Scanning Cell & Digital Twin",
+        desc: "Integrating a UR5 cobot with a Go!SCAN 3D sensor for automated metrology. Developing a full digital twin in 3DEXPERIENCE (DELMIA) for Offline Programming (OLP), collision validation, and ergonomic human-robot simulation. Handshake synchronized via a custom C# (.NET) API, achieving 0.100 mm scanning resolution.",
+        tags: ["3DEXPERIENCE", "DELMIA", "Digital Twin", "UR5 Cobot", "C# .NET"],
+        images: [
+          { src: "./Project/UR5e-CATIA-assembly.png", alt: "UR5e robot arm with the scanner and mounting components in CATIA." },
+          { src: "./Project/UR5e-CATIA-mount.png", alt: "Close-up of the mounting plate and scanner housing at the UR5e wrist." },
+          "./Project/UR5e.png"
         ],
-        "images": [
-          {
-            "src": "./Project/delmia-pump-rula.png",
-            "alt": "DELMIA pump assembly simulation showing a RULA score of 7 with a 2.5 kg hand load."
-          },
-          {
-            "src": "./Project/03-delmia-human-task-gantt.webp",
-            "alt": "Human Task Gantt showing the simulated assembly sequence and timing."
-          }
-        ]
+        image: "./Project/UR5e-CATIA-assembly.png",
+        imagePos: "center center",
+        links: []
       },
       {
         "title": "PUMA Robot Joint Modelling and Workspace Analysis",
@@ -2493,7 +2458,43 @@
           }
         ]
       },
-{
+      {
+        "title": "Human–Pump Assembly: Digital Ergonomics",
+        "desc": "I modelled a manual pump assembly task in DELMIA Ergonomics at Work, from entering the workstation to fastening four screws and returning the drill. The simulation comprised 14 activities over 186.38 seconds. With a 2.5 kg hand load, the assessed loaded postures scored 7/7 on RULA, compared with 4/7 for the unloaded push-button reach. The loaded postures warranted further investigation.",
+        "tags": [
+          "Completed simulation",
+          "DELMIA",
+          "RULA"
+        ],
+        "images": [
+          {
+            "src": "./Project/delmia-pump-rula.png",
+            "alt": "DELMIA pump assembly simulation showing a RULA score of 7 with a 2.5 kg hand load."
+          },
+          {
+            "src": "./Project/03-delmia-human-task-gantt.webp",
+            "alt": "Human Task Gantt showing the simulated assembly sequence and timing."
+          }
+        ]
+      },
+      {
+        title: "PiCar-Pro – Raspberry Pi Autonomous Mobile Robot",
+        video: "./Project/picar-pro-demo.mp4",
+        image: "./Project/AdeepPi.jpg",
+        imagePos: "center center",
+        desc: "Explored and experimented with the PiCar-Pro mobile robotics platform powered by Raspberry Pi, focusing on its embedded hardware architecture and Python-based programming environment. Studied the integration of onboard sensors, motor-control components and camera-based perception capabilities for mobile robot applications. Investigated the platform's capabilities in obstacle avoidance, colour recognition, moving-object detection and line tracking, with an emphasis on understanding how sensor inputs and embedded software can support environmental interaction and autonomous behaviour.",
+        tags: ["Raspberry Pi", "Python Programming", "Embedded Systems", "Mobile Robotics", "Sensor Integration", "Obstacle Detection"],
+        links: []
+      },
+      {
+        title: "ROS2 Autonomous Navigation",
+        image: "./Project/TurtleBot_Waffel.jpg",
+        alt: "TurtleBot3 Waffle with its 360° LiDAR, camera and drive wheels labelled.",
+        desc: "I implemented autonomous navigation on a TurtleBot3 Waffle using ROS 2. I developed publisher and subscriber nodes to exchange data between the robot’s navigation components.",
+        tags: ["ROS2", "Embedded Systems", "Python"],
+        links: []
+      },
+      {
         title: "Automated Precision Milling Robot Cell for Medical Implants",
         desc: "Designed and simulated a collaborative dual-robot manufacturing cell within a \"prodline\" environment to automate the machining of titanium femoral stem prostheses. Modeled the kinematics of two simplified Stanford Arm variations: an RPP cylindrical robot acting as a rigid workpiece holder, and an RRR articulated robot executing 3-axis precision milling. Derived Denavit-Hartenberg (DH) parameters and constructed transformation matrices, formulating a 6×3 Jacobian matrix to relate joint velocities to Cartesian spatial velocities. Developed a custom geometric inverse kinematics (IK) solver utilizing the Law of Cosines to ensure micron-level tool path adherence without collisions or singularities. Programmed a 5th-degree (Quintic) polynomial trajectory generator operating at 3 Hz over a 15-second cycle to guarantee smooth, jerk-free spline interpolation along the complex anatomical curvature of the implant.",
         tags: ["MATLAB", "Direct & Inverse Kinematics", "Denavit-Hartenberg (DH)", "Jacobian Matrix", "Trajectory Planning"],
@@ -2503,19 +2504,6 @@
           "./Project/SCARA-3.png"
         ],
         image: "./Project/SCARA.png",
-        imagePos: "center center",
-        links: []
-      },
-{
-        title: "Automated 3D Scanning Cell & Digital Twin",
-        desc: "Integrating a UR5 cobot with a Go!SCAN 3D sensor for automated metrology. Developing a full digital twin in 3DEXPERIENCE (DELMIA) for Offline Programming (OLP), collision validation, and ergonomic human-robot simulation. Handshake synchronized via a custom C# (.NET) API, achieving 0.100 mm scanning resolution.",
-        tags: ["3DEXPERIENCE", "DELMIA", "Digital Twin", "UR5 Cobot", "C# .NET"],
-        images: [
-          { src: "./Project/UR5e-CATIA-assembly.png", alt: "UR5e robot arm with the scanner and mounting components in CATIA." },
-          { src: "./Project/UR5e-CATIA-mount.png", alt: "Close-up of the mounting plate and scanner housing at the UR5e wrist." },
-          "./Project/UR5e.png"
-        ],
-        image: "./Project/UR5e-CATIA-assembly.png",
         imagePos: "center center",
         links: []
       },
@@ -2530,20 +2518,8 @@
         desc: "Sponsored and funded by La Fondation Dassault Systèmes. Coauthored research on a sustainable solar powered evaporative cooler for domestic and rural applications, published in the peer reviewed IJIRAE (July 2021). Designed the 3D system architecture using SolidWorks, incorporating a 40W solar panel, battery, and 14 to 20 liter porous earthen pot. Executed computational fluid dynamics (CFD) and pressure volume rendering using ANSYS to map internal air velocity variations. Validated the thermal performance, successfully demonstrating an 8 to 10 °C reduction in ambient room temperature.",
         tags: ["La Fondation Dassault Systèmes", "Published Paper", "IJIRAE (2021)", "CFD Analysis", "Thermal Evaluation"],
         links: [
-          { label: "View Paper (DOI) ↗", href: "https://doi.org/10.26562/ijirae.2021.v0807.003" }
+          { label: "Research paper ↗", href: "https://doi.org/10.26562/ijirae.2021.v0807.003" }
         ]
-      },
-      {
-        title: "Autonomous Vacuum Cleaner Control & Simulation",
-        desc: "Designed a hybrid control architecture for a mobile robot in MATLAB/Simulink. Integrated a global Archimedean spiral trajectory planner with a reactive ultrasonic obstacle avoidance system, utilizing independent PID controllers to manage differential drive kinematics and DC motor asymmetry.",
-        tags: ["MATLAB", "Simulink", "Control Systems", "Mobile Robotics"],
-        images: [
-          "./Project/simulink_architecture.png",
-          "./Project/Robot Trajectory Plot 2.png"
-        ],
-        image: "./Project/simulink_architecture.png",
-        imagePos: "center center",
-        repo: "https://github.com/Shubhu1-ai/Vaccum_Cleaner_Simulink"
       },
       {
         title: "SOLAR OPERATED MILK PASTURIZATION SYSTEM",
@@ -2566,21 +2542,41 @@
         links: []
       },
       {
-        title: "ROS2 Autonomous Navigation",
-        image: "./Project/TurtleBot_Waffel.jpg",
-        alt: "TurtleBot3 Waffle with its 360° LiDAR, camera and drive wheels labelled.",
-        desc: "I implemented autonomous navigation on a TurtleBot3 Waffle using ROS 2. I developed publisher and subscriber nodes to exchange data between the robot’s navigation components.",
-        tags: ["ROS2", "Embedded Systems", "Python"],
-        links: []
+        "title": "3DEXPERIENCE PLM Hackathon",
+        "desc": "I built a Python tool that reconstructs an electric drive assembly’s bill of materials from a 3DEXPERIENCE XML export. Engineers can select a part to see which assemblies a design change would affect and calculate assembly mass.",
+        "image": "./Project/plm-edrive.png",
+        "alt": "Cutaway rendering of the electric drive assembly.",
+        "tags": [
+          "3DEXPERIENCE",
+          "PLM",
+          "Python",
+          "Streamlit"
+        ],
+        "repo": "https://github.com/Shubhu1-ai/PLM_Hackathon"
       },
       {
-        title: "PiCar-Pro – Raspberry Pi Autonomous Mobile Robot",
-        video: "./Project/picar-pro-demo.mp4",
-        image: "./Project/AdeepPi.jpg",
+        "title": "Robotics Industry Impact - Power BI",
+        "desc": "I built a Power BI dashboard using sample data from 2015–2023 to compare robot adoption across manufacturing, healthcare and logistics. It shows how productivity, cost savings and workforce training varied by industry.",
+        "image": "./Project/robotics-impact.png",
+        "alt": "Power BI chart showing the share of robots adopted by each industry.",
+        "tags": [
+          "Power BI",
+          "Data analytics",
+          "Robotics"
+        ],
+        "repo": "https://github.com/Shubhu1-ai/data-analytics-dashboards/tree/main/robotics-industry-impact"
+      },
+      {
+        title: "Autonomous Vacuum Cleaner Control & Simulation",
+        desc: "Designed a hybrid control architecture for a mobile robot in MATLAB/Simulink. Integrated a global Archimedean spiral trajectory planner with a reactive ultrasonic obstacle avoidance system, utilizing independent PID controllers to manage differential drive kinematics and DC motor asymmetry.",
+        tags: ["MATLAB", "Simulink", "Control Systems", "Mobile Robotics"],
+        images: [
+          "./Project/simulink_architecture.png",
+          "./Project/Robot Trajectory Plot 2.png"
+        ],
+        image: "./Project/simulink_architecture.png",
         imagePos: "center center",
-        desc: "Explored and experimented with the PiCar-Pro mobile robotics platform powered by Raspberry Pi, focusing on its embedded hardware architecture and Python-based programming environment. Studied the integration of onboard sensors, motor-control components and camera-based perception capabilities for mobile robot applications. Investigated the platform's capabilities in obstacle avoidance, colour recognition, moving-object detection and line tracking, with an emphasis on understanding how sensor inputs and embedded software can support environmental interaction and autonomous behaviour.",
-        tags: ["Raspberry Pi", "Python Programming", "Embedded Systems", "Mobile Robotics", "Sensor Integration", "Obstacle Detection"],
-        links: []
+        repo: "https://github.com/Shubhu1-ai/Vaccum_Cleaner_Simulink"
       },
       {
         title: "Computer Vision – Automated Industrial Surface Defect Inspection",
@@ -2592,31 +2588,6 @@
       }
     ],
     fr: [
-      {
-        "title": "Hackathon PLM 3DEXPERIENCE",
-        "desc": "J’ai développé un outil Python qui reconstruit la nomenclature d’un groupe motopropulseur électrique à partir d’un export XML de 3DEXPERIENCE. Il permet de retrouver les assemblages concernés par une modification de pièce et de calculer leur masse.",
-        "image": "./Project/plm-edrive.png",
-        "alt": "Vue en coupe du groupe motopropulseur électrique.",
-        "tags": [
-          "3DEXPERIENCE",
-          "PLM",
-          "Python",
-          "Streamlit"
-        ],
-        "repo": "https://github.com/Shubhu1-ai/PLM_Hackathon"
-      },
-      {
-        "title": "Adoption de la robotique et impact industriel",
-        "desc": "J’ai créé un tableau de bord Power BI à partir de données d’exemple couvrant la période 2015–2023. Il compare l’adoption des robots, la productivité, les économies et les besoins en formation dans l’industrie, la santé et la logistique.",
-        "image": "./Project/robotics-impact.png",
-        "alt": "Répartition des robots par secteur dans le tableau de bord Power BI.",
-        "tags": [
-          "Power BI",
-          "Analyse de données",
-          "Robotique"
-        ],
-        "repo": "https://github.com/Shubhu1-ai/data-analytics-dashboards/tree/main/robotics-industry-impact"
-      },
       {
         "title": "VisionFleet – Planification de trajectoires multi-robots (En cours)",
         "desc": "Je développe une simulation d’entrepôt qui transforme les images d’une webcam ou d’une vidéo en grille d’occupation vue de dessus. YOLO11n détecte les objets sur la table. Quatre robots simulés utilisent A* pour les contourner. Si un autre robot leur bloque le passage, ils attendent ou recalculent leur trajet.",
@@ -2631,23 +2602,17 @@
         "image": "./Project/VisionFleet.webp"
       },
       {
-        "title": "Assemblage manuel d’une pompe et ergonomie numérique",
-        "desc": "J’ai simulé dans DELMIA Ergonomics at Work un montage de pompe, depuis l’entrée au poste jusqu’au rangement de la visseuse après le serrage de quatre vis. Les 14 activités durent au total 186,38 secondes. Les postures évaluées avec une charge de 2,5 kg en main ont obtenu un score RULA de 7/7, contre 4/7 pour le geste d’atteinte du bouton sans charge.",
-        "tags": [
-          "Simulation terminée",
-          "DELMIA",
-          "RULA"
+        title: "Cellule de Scan 3D Automatisée & Jumeau Numérique",
+        desc: "Intégration d'un cobot UR5 avec un capteur Go!SCAN 3D pour la métrologie automatisée. Développement d'un jumeau numérique sous 3DEXPERIENCE (DELMIA) pour la programmation hors ligne (OLP), la validation des collisions et l'ergonomie. Synchronisation via une API C# (.NET) sur mesure, atteignant une résolution de 0,100 mm.",
+        tags: ["3DEXPERIENCE", "DELMIA", "Jumeau Numérique", "Cobot UR5", "C# .NET"],
+        images: [
+          { src: "./Project/UR5e-CATIA-assembly.png", alt: "Bras UR5e avec le scanner et les pièces de fixation dans CATIA." },
+          { src: "./Project/UR5e-CATIA-mount.png", alt: "Vue rapprochée de la plaque de fixation et du boîtier du scanner au poignet de l’UR5e." },
+          "./Project/UR5e.png"
         ],
-        "images": [
-          {
-            "src": "./Project/delmia-pump-rula.png",
-            "alt": "Simulation de montage de la pompe dans DELMIA avec un score RULA de 7 pour une charge de 2,5 kg en main."
-          },
-          {
-            "src": "./Project/03-delmia-human-task-gantt.webp",
-            "alt": "Diagramme de Gantt des activités d’assemblage et de leur durée."
-          }
-        ]
+        image: "./Project/UR5e-CATIA-assembly.png",
+        imagePos: "center center",
+        links: []
       },
       {
         "title": "Modélisation des articulations et de l’espace de travail du PUMA",
@@ -2669,7 +2634,43 @@
           }
         ]
       },
-{
+      {
+        "title": "Assemblage manuel d’une pompe et ergonomie numérique",
+        "desc": "J’ai simulé dans DELMIA Ergonomics at Work un montage de pompe, depuis l’entrée au poste jusqu’au rangement de la visseuse après le serrage de quatre vis. Les 14 activités durent au total 186,38 secondes. Les postures évaluées avec une charge de 2,5 kg en main ont obtenu un score RULA de 7/7, contre 4/7 pour le geste d’atteinte du bouton sans charge.",
+        "tags": [
+          "Simulation terminée",
+          "DELMIA",
+          "RULA"
+        ],
+        "images": [
+          {
+            "src": "./Project/delmia-pump-rula.png",
+            "alt": "Simulation de montage de la pompe dans DELMIA avec un score RULA de 7 pour une charge de 2,5 kg en main."
+          },
+          {
+            "src": "./Project/03-delmia-human-task-gantt.webp",
+            "alt": "Diagramme de Gantt des activités d’assemblage et de leur durée."
+          }
+        ]
+      },
+      {
+        title: "PiCar-Pro – Robot Mobile Autonome Raspberry Pi",
+        video: "./Project/picar-pro-demo.mp4",
+        image: "./Project/AdeepPi.jpg",
+        imagePos: "center center",
+        desc: "Exploration et expérimentation sur la plateforme de robotique mobile PiCar-Pro propulsée par Raspberry Pi, axées sur son architecture matérielle embarquée et son environnement de programmation en Python. Étude de l'intégration des capteurs embarqués, des composants de commande moteur et des capacités de perception par caméra pour des applications de robot mobile. Analyse des capacités d'évitement d'obstacles, de reconnaissance des couleurs, de détection d'objets en mouvement et de suivi de ligne, en mettant l'accent sur la manière dont les signaux des capteurs et le logiciel embarqué interagissent avec l'environnement pour générer un comportement autonome.",
+        tags: ["Raspberry Pi", "Programmation Python", "Systèmes Embarqués", "Robotique Mobile", "Intégration de Capteurs", "Détection d'Obstacles"],
+        links: []
+      },
+      {
+        title: "Navigation Autonome ROS2",
+        image: "./Project/TurtleBot_Waffel.jpg",
+        alt: "TurtleBot3 Waffle avec repérage du LiDAR à 360°, de la caméra et des roues motrices.",
+        desc: "J’ai mis en œuvre la navigation autonome d’un TurtleBot3 Waffle avec ROS 2. J’ai développé des nœuds de publication et d’abonnement pour échanger des données entre les composants du système de navigation.",
+        tags: ["ROS2", "Systèmes Embarqués", "Python"],
+        links: []
+      },
+      {
         title: "Cellule Robotisée de Fraisage de Précision pour Implants Médicaux",
         desc: "Conception et simulation d'une cellule de fabrication collaborative à deux robots dans un environnement « prodline » pour automatiser l'usinage de prothèses fémorales en titane. Modélisation cinématique de deux variantes de bras de Stanford : un robot cylindrique RPP comme support rigide de pièce et un robot articulé RRR assurant le fraisage 3 axes. Établissement des paramètres Denavit-Hartenberg (DH) et matrices de transformation, avec formulation d'une matrice Jacobienne 6×3 reliant les vitesses articulaires aux vitesses spatiales cartésiennes. Développement d'un solveur géométrique de cinématique inverse (IK) basé sur la loi des cosinus pour garantir un suivi d'outil micrométrique sans collision ni singularité. Programmation d'un générateur de trajectoire polynomiale de degré 5 (Quintique) cadencé à 3 Hz sur un cycle de 15 s assurant une interpolation fluide et sans à-coups le long des courbures anatomiques complexes.",
         tags: ["MATLAB", "Cinématique Directe & Inverse", "Denavit-Hartenberg (DH)", "Matrice Jacobienne", "Planification de Trajectoire"],
@@ -2679,19 +2680,6 @@
           "./Project/SCARA-3.png"
         ],
         image: "./Project/SCARA.png",
-        imagePos: "center center",
-        links: []
-      },
-{
-        title: "Cellule de Scan 3D Automatisée & Jumeau Numérique",
-        desc: "Intégration d'un cobot UR5 avec un capteur Go!SCAN 3D pour la métrologie automatisée. Développement d'un jumeau numérique sous 3DEXPERIENCE (DELMIA) pour la programmation hors ligne (OLP), la validation des collisions et l'ergonomie. Synchronisation via une API C# (.NET) sur mesure, atteignant une résolution de 0,100 mm.",
-        tags: ["3DEXPERIENCE", "DELMIA", "Jumeau Numérique", "Cobot UR5", "C# .NET"],
-        images: [
-          { src: "./Project/UR5e-CATIA-assembly.png", alt: "Bras UR5e avec le scanner et les pièces de fixation dans CATIA." },
-          { src: "./Project/UR5e-CATIA-mount.png", alt: "Vue rapprochée de la plaque de fixation et du boîtier du scanner au poignet de l’UR5e." },
-          "./Project/UR5e.png"
-        ],
-        image: "./Project/UR5e-CATIA-assembly.png",
         imagePos: "center center",
         links: []
       },
@@ -2706,20 +2694,8 @@
         desc: "Sponsorisé et financé par La Fondation Dassault Systèmes. Co-auteur d'une recherche sur un refroidisseur évaporatif solaire durable destiné aux applications domestiques et rurales, publiée dans la revue à comité de lecture IJIRAE (juillet 2021). Conception de l'architecture système 3D sur SolidWorks, intégrant un panneau solaire de 40 W, une batterie et un pot d'argile poreux de 14 à 20 litres. Réalisation de simulations de dynamique des fluides numérique (CFD) et de rendu pression-volume sous ANSYS pour cartographier les variations de vitesse d'air interne. Validation des performances thermiques, démontrant avec succès une baisse de 8 à 10 °C de la température ambiante.",
         tags: ["La Fondation Dassault Systèmes", "Article Publié", "IJIRAE (2021)", "Analyse CFD", "Évaluation Thermique"],
         links: [
-          { label: "Voir l'article (DOI) ↗", href: "https://doi.org/10.26562/ijirae.2021.v0807.003" }
+          { label: "Article de recherche ↗", href: "https://doi.org/10.26562/ijirae.2021.v0807.003" }
         ]
-      },
-      {
-        title: "Contrôle et Simulation d'Aspirateur Autonome",
-        desc: "Conception d'une architecture de contrôle hybride pour un robot mobile sous MATLAB/Simulink. Intégration d'un planificateur de trajectoire global en spirale d'Archimède avec un système réactif d'évitement d'obstacles par ultrasons, utilisant des contrôleurs PID indépendants pour gérer la cinématique différentielle et l'asymétrie des moteurs CC.",
-        tags: ["MATLAB", "Simulink", "Systèmes de Contrôle", "Robotique Mobile"],
-        images: [
-          "./Project/simulink_architecture.png",
-          "./Project/Robot Trajectory Plot 2.png"
-        ],
-        image: "./Project/simulink_architecture.png",
-        imagePos: "center center",
-        repo: "https://github.com/Shubhu1-ai/Vaccum_Cleaner_Simulink"
       },
       {
         title: "SYSTÈME DE PASTEURISATION DU LAIT À ÉNERGIE SOLAIRE",
@@ -2742,21 +2718,41 @@
         links: []
       },
       {
-        title: "Navigation Autonome ROS2",
-        image: "./Project/TurtleBot_Waffel.jpg",
-        alt: "TurtleBot3 Waffle avec repérage du LiDAR à 360°, de la caméra et des roues motrices.",
-        desc: "J’ai mis en œuvre la navigation autonome d’un TurtleBot3 Waffle avec ROS 2. J’ai développé des nœuds de publication et d’abonnement pour échanger des données entre les composants du système de navigation.",
-        tags: ["ROS2", "Systèmes Embarqués", "Python"],
-        links: []
+        "title": "Hackathon PLM 3DEXPERIENCE",
+        "desc": "J’ai développé un outil Python qui reconstruit la nomenclature d’un groupe motopropulseur électrique à partir d’un export XML de 3DEXPERIENCE. Il permet de retrouver les assemblages concernés par une modification de pièce et de calculer leur masse.",
+        "image": "./Project/plm-edrive.png",
+        "alt": "Vue en coupe du groupe motopropulseur électrique.",
+        "tags": [
+          "3DEXPERIENCE",
+          "PLM",
+          "Python",
+          "Streamlit"
+        ],
+        "repo": "https://github.com/Shubhu1-ai/PLM_Hackathon"
       },
       {
-        title: "PiCar-Pro – Robot Mobile Autonome Raspberry Pi",
-        video: "./Project/picar-pro-demo.mp4",
-        image: "./Project/AdeepPi.jpg",
+        "title": "Adoption de la robotique et impact industriel - Power BI",
+        "desc": "J’ai créé un tableau de bord Power BI à partir de données d’exemple couvrant la période 2015–2023. Il compare l’adoption des robots, la productivité, les économies et les besoins en formation dans l’industrie, la santé et la logistique.",
+        "image": "./Project/robotics-impact.png",
+        "alt": "Répartition des robots par secteur dans le tableau de bord Power BI.",
+        "tags": [
+          "Power BI",
+          "Analyse de données",
+          "Robotique"
+        ],
+        "repo": "https://github.com/Shubhu1-ai/data-analytics-dashboards/tree/main/robotics-industry-impact"
+      },
+      {
+        title: "Contrôle et Simulation d'Aspirateur Autonome",
+        desc: "Conception d'une architecture de contrôle hybride pour un robot mobile sous MATLAB/Simulink. Intégration d'un planificateur de trajectoire global en spirale d'Archimède avec un système réactif d'évitement d'obstacles par ultrasons, utilisant des contrôleurs PID indépendants pour gérer la cinématique différentielle et l'asymétrie des moteurs CC.",
+        tags: ["MATLAB", "Simulink", "Systèmes de Contrôle", "Robotique Mobile"],
+        images: [
+          "./Project/simulink_architecture.png",
+          "./Project/Robot Trajectory Plot 2.png"
+        ],
+        image: "./Project/simulink_architecture.png",
         imagePos: "center center",
-        desc: "Exploration et expérimentation sur la plateforme de robotique mobile PiCar-Pro propulsée par Raspberry Pi, axées sur son architecture matérielle embarquée et son environnement de programmation en Python. Étude de l'intégration des capteurs embarqués, des composants de commande moteur et des capacités de perception par caméra pour des applications de robot mobile. Analyse des capacités d'évitement d'obstacles, de reconnaissance des couleurs, de détection d'objets en mouvement et de suivi de ligne, en mettant l'accent sur la manière dont les signaux des capteurs et le logiciel embarqué interagissent avec l'environnement pour générer un comportement autonome.",
-        tags: ["Raspberry Pi", "Programmation Python", "Systèmes Embarqués", "Robotique Mobile", "Intégration de Capteurs", "Détection d'Obstacles"],
-        links: []
+        repo: "https://github.com/Shubhu1-ai/Vaccum_Cleaner_Simulink"
       },
       {
         title: "Vision par Ordinateur – Inspection Automatisée des Défauts de Surface Industriels",
@@ -3057,6 +3053,7 @@
         ` : ''}
         <h3>${p.title}</h3>
         ${p.repo ? `<a class="project-repo" href="${p.repo}" target="_blank" rel="noopener">${isFr ? 'Dépôt GitHub' : 'GitHub repo'} ↗</a>` : ''}
+        ${(p.links || []).map(link => `<a class="project-repo" href="${link.href}" target="_blank" rel="noopener">${link.label}</a>`).join('')}
         <div class="proj-card-cta">
           <span class="proj-cta-label">${promptView}</span>
           <svg class="proj-cta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
@@ -3064,7 +3061,6 @@
         <div class="proj-card-details">
           <p>${p.desc}</p>
           <div class="tag-row">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-          ${p.links && p.links.length ? `<div class="proj-links">${p.links.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</div>` : ''}
         </div>
       `;
       if (hasSlider) initCardSlider(card);
