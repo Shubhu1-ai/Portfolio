@@ -524,6 +524,43 @@
     object-fit:contain;
     background:#e9eaec;
   }
+  .proj-card-media .card-slider-track img[src$="delmia-pump-rula.png"]{
+    object-fit:contain;
+    background:#e9eaec;
+  }
+  .simulation-trigger{
+    align-self:flex-start;
+    margin:10px 0;
+    border:1px solid currentColor;
+    border-radius:6px;
+    background:transparent;
+    color:inherit;
+    padding:8px 12px;
+    font:inherit;
+    cursor:pointer;
+  }
+  .simulation-trigger:hover{ color:var(--amber); }
+  #simulationDialog{
+    width:min(94vw,1200px);
+    margin:auto;
+    padding:0;
+    border:0;
+    border-radius:10px;
+    background:#101010;
+    color:white;
+  }
+  #simulationDialog::backdrop{ background:rgba(0,0,0,.8); }
+  #simulationDialog video{ display:block; width:100%; max-height:80vh; }
+  #simulationDialog button{
+    display:block;
+    margin-left:auto;
+    color:inherit;
+    background:transparent;
+    border:0;
+    font-size:26px;
+    cursor:pointer;
+    padding:6px 16px;
+  }
   .card-slider-btn{
     position:absolute;
     top:50%;
@@ -2097,6 +2134,11 @@
 </footer>
 
 <!-- Certification PDF Modal Box -->
+<dialog id="simulationDialog">
+  <button type="button" aria-label="Close">×</button>
+  <video controls playsinline preload="none"></video>
+</dialog>
+
 <div id="certModal" class="cert-modal" aria-hidden="true" role="dialog" aria-label="Certificate Viewer">
   <div class="cert-modal-backdrop" id="certModalBackdrop"></div>
   <div class="cert-modal-container">
@@ -2418,7 +2460,7 @@
         ],
         "images": [
           {
-            "src": "./Project/02-delmia-loaded-posture-rula.webp",
+            "src": "./Project/delmia-pump-rula.png",
             "alt": "Loaded screw-driving posture evaluated in DELMIA."
           },
           {
@@ -2429,6 +2471,7 @@
       },
       {
         "title": "PUMA Robot Joint Modelling and Workspace Analysis",
+        "video": "./Project/puma-delmia-simulation.mp4",
         "desc": "I defined revolute joints and engineering connections for a PUMA robot model in CATIA Assembly Design and explored its reachable workspace in DELMIA Robot Simulation.",
         "tags": [
           "Academic project",
@@ -2475,11 +2518,10 @@
       {
         title: "CFD ANALYSIS OF SOLAR OPERATED EARTHEN POT AIR COOLER",
         images: [
-          "./Project/Dassault Systemes.avif",
           "./Project/Solar mud pot.png",
           "./Project/Solar mud pot CFD.png"
         ],
-        image: "./Project/Dassault Systemes.avif",
+        image: "./Project/Solar mud pot.png",
         imagePos: "center center",
         desc: "Sponsored and funded by La Fondation Dassault Systèmes. Coauthored research on a sustainable solar powered evaporative cooler for domestic and rural applications, published in the peer reviewed IJIRAE (July 2021). Designed the 3D system architecture using SolidWorks, incorporating a 40W solar panel, battery, and 14 to 20 liter porous earthen pot. Executed computational fluid dynamics (CFD) and pressure volume rendering using ANSYS to map internal air velocity variations. Validated the thermal performance, successfully demonstrating an 8 to 10 °C reduction in ambient room temperature.",
         tags: ["La Fondation Dassault Systèmes", "Published Paper", "IJIRAE (2021)", "CFD Analysis", "Thermal Evaluation"],
@@ -2575,7 +2617,7 @@
         ],
         "images": [
           {
-            "src": "./Project/02-delmia-loaded-posture-rula.webp",
+            "src": "./Project/delmia-pump-rula.png",
             "alt": "Posture de vissage sous charge évaluée dans DELMIA."
           },
           {
@@ -2586,6 +2628,7 @@
       },
       {
         "title": "Modélisation des articulations et de l’espace de travail du PUMA",
+        "video": "./Project/puma-delmia-simulation.mp4",
         "desc": "J’ai défini les liaisons pivot et les connexions mécaniques d’un robot PUMA dans CATIA Assembly Design, puis exploré son espace de travail dans DELMIA Robot Simulation.",
         "tags": [
           "Projet académique",
@@ -2632,11 +2675,10 @@
       {
         title: "ANALYSE CFD DU REFROIDISSEUR D'AIR SOLAIRE EN POT D'ARGILE",
         images: [
-          "./Project/Dassault Systemes.avif",
           "./Project/Solar mud pot.png",
           "./Project/Solar mud pot CFD.png"
         ],
-        image: "./Project/Dassault Systemes.avif",
+        image: "./Project/Solar mud pot.png",
         imagePos: "center center",
         desc: "Sponsorisé et financé par La Fondation Dassault Systèmes. Co-auteur d'une recherche sur un refroidisseur évaporatif solaire durable destiné aux applications domestiques et rurales, publiée dans la revue à comité de lecture IJIRAE (juillet 2021). Conception de l'architecture système 3D sur SolidWorks, intégrant un panneau solaire de 40 W, une batterie et un pot d'argile poreux de 14 à 20 litres. Réalisation de simulations de dynamique des fluides numérique (CFD) et de rendu pression-volume sous ANSYS pour cartographier les variations de vitesse d'air interne. Validation des performances thermiques, démontrant avec succès une baisse de 8 à 10 °C de la température ambiante.",
         tags: ["La Fondation Dassault Systèmes", "Article Publié", "IJIRAE (2021)", "Analyse CFD", "Évaluation Thermique"],
@@ -2955,6 +2997,16 @@
     startAuto();
   }
 
+  const simulationDialog = document.getElementById('simulationDialog');
+  const simulationPlayer = simulationDialog.querySelector('video');
+  const closeSimulation = simulationDialog.querySelector('button');
+  closeSimulation.addEventListener('click', () => simulationDialog.close());
+  simulationDialog.addEventListener('close', () => {
+    simulationPlayer.pause();
+    simulationPlayer.removeAttribute('src');
+    simulationPlayer.load();
+  });
+
   function renderCards(list, gridId) {
     const grid = document.getElementById(gridId);
     if (!grid) return;
@@ -2994,6 +3046,7 @@
           </div>
         ` : ''}
         <h3>${p.title}</h3>
+        ${p.video ? `<button type="button" class="simulation-trigger" aria-haspopup="dialog">▶ ${isFr ? 'Voir la simulation' : 'Watch simulation'}</button>` : ''}
         <div class="proj-card-cta">
           <span class="proj-cta-label">${promptView}</span>
           <svg class="proj-cta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
@@ -3004,6 +3057,20 @@
           ${p.links && p.links.length ? `<div class="proj-links">${p.links.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</div>` : ''}
         </div>
       `;
+      if (p.video) {
+        const trigger = card.querySelector('.simulation-trigger');
+        trigger.addEventListener('click', (event) => {
+          event.stopPropagation();
+          simulationDialog.setAttribute('aria-label', p.title);
+          simulationPlayer.setAttribute('aria-label', p.title);
+          closeSimulation.setAttribute('aria-label', isFr ? 'Fermer' : 'Close');
+          simulationPlayer.src = p.video;
+          simulationDialog.showModal();
+          simulationPlayer.play().catch(() => {
+            // Native controls allow manual playback when autoplay is restricted.
+          });
+        });
+      }
       if (hasSlider) {
         initCardSlider(card, p.images.length);
       }
@@ -3020,7 +3087,7 @@
       });
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
-          if (e.target.closest('.card-slider-btn') || e.target.closest('.proj-links a')) return;
+          if (e.target.closest('button, .proj-links a')) return;
           e.preventDefault();
           card.click();
         }
