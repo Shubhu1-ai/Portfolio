@@ -486,6 +486,7 @@
     object-fit:contain;
     background:white;
   }
+  .proj-card-media[hidden]{ display:none; }
   .proj-card-media video{
     display:block;
     width:100%;
@@ -2581,7 +2582,6 @@
       {
         title: "PiCar-Pro – Raspberry Pi Autonomous Mobile Robot",
         video: "./Project/picar-pro-demo.mp4",
-        videoPreview: true,
         videoLabel: "Watch demo",
         image: "./Project/AdeepPi.jpg",
         imagePos: "center center",
@@ -2741,7 +2741,6 @@
       {
         title: "PiCar-Pro – Robot Mobile Autonome Raspberry Pi",
         video: "./Project/picar-pro-demo.mp4",
-        videoPreview: true,
         videoLabel: "Voir la démo",
         image: "./Project/AdeepPi.jpg",
         imagePos: "center center",
@@ -3037,13 +3036,14 @@
       const hasSlider = Array.isArray(p.images) && p.images.length > 1;
       card.innerHTML = `
         <span class="corner tl"></span><span class="corner br"></span>
-        ${p.videoPreview ? `
+        ${p.video ? `
           <div class="proj-card-media">
-            <video src="${p.video}" poster="${p.image}" aria-label="${p.title}"
+            <video src="${p.video}" poster="${p.image || p.images[0].src}" aria-label="${p.title}"
                    autoplay muted loop playsinline controls></video>
           </div>
-        ` : hasSlider ? `
-          <div class="proj-card-media proj-card-slider">
+        ` : ''}
+        ${hasSlider ? `
+          <div class="proj-card-media proj-card-slider" ${p.video ? 'hidden' : ''}>
             <div class="card-slider-track">
               ${p.images.map((img, i) => `
                 <img src="${typeof img === 'string' ? img : img.src}" 
@@ -3058,11 +3058,12 @@
               ${p.images.map((_, i) => `<span class="card-slider-dot ${i === 0 ? 'active' : ''}" data-idx="${i}"></span>`).join('')}
             </div>
           </div>
-        ` : p.image ? `
+        ` : p.image && !p.video ? `
           <div class="proj-card-media">
             <img src="${p.image}" alt="${p.alt || p.title}" style="${p.imagePos ? `object-position:${p.imagePos};` : ''}" loading="lazy">
           </div>
         ` : ''}
+        ${p.video && hasSlider ? `<button type="button" class="gallery-toggle simulation-trigger">${isFr ? 'Voir les images' : 'View images'}</button>` : ''}
         <h3>${p.title}</h3>
         ${p.video ? `<button type="button" class="simulation-trigger" aria-haspopup="dialog">▶ ${p.videoLabel || (isFr ? 'Voir la simulation' : 'Watch simulation')}</button>` : ''}
         <div class="proj-card-cta">
@@ -3076,7 +3077,23 @@
         </div>
       `;
       if (p.video) {
-        const trigger = card.querySelector('.simulation-trigger');
+        const trigger = card.querySelector('[aria-haspopup="dialog"]');
+        const toggle = card.querySelector('.gallery-toggle');
+        if (toggle) {
+          const preview = card.querySelector('video');
+          const gallery = card.querySelector('.proj-card-slider');
+          toggle.addEventListener('click', () => {
+            gallery.hidden = !gallery.hidden;
+            preview.parentElement.hidden = !gallery.hidden;
+            if (gallery.hidden) {
+              preview.play().catch(() => {});
+              toggle.textContent = isFr ? 'Voir les images' : 'View images';
+            } else {
+              preview.pause();
+              toggle.textContent = isFr ? 'Voir la vid?o' : 'View video';
+            }
+          });
+        }
         trigger.addEventListener('click', (event) => {
           event.stopPropagation();
           simulationDialog.setAttribute('aria-label', p.title);
