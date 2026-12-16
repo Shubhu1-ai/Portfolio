@@ -516,6 +516,10 @@
     user-select:none;
     -webkit-user-drag:none;
   }
+  .proj-card-media .card-slider-track img[src*="UR5e-CATIA-"]{
+    object-fit:contain;
+    background:#e9eaec;
+  }
   .card-slider-btn{
     position:absolute;
     top:50%;
@@ -1121,12 +1125,12 @@
   .skill-cards-grid{
     display:grid;
     grid-template-columns:repeat(3, minmax(0, 1fr));
-    gap:20px;
+    gap:14px;
   }
   @media (max-width:1024px){
     .skill-cards-grid{
       grid-template-columns:repeat(3, minmax(0, 1fr));
-      gap:16px;
+      gap:12px;
     }
   }
   @media (max-width:680px){
@@ -1140,9 +1144,8 @@
     border:1px solid var(--line);
     backdrop-filter:blur(6px);
     border-radius:12px;
-    padding:24px 14px 20px;
-    aspect-ratio:1 / 1;
-    min-height:175px;
+    padding:16px 14px;
+    min-height:128px;
     display:flex;
     flex-direction:column;
     align-items:center;
@@ -1159,11 +1162,11 @@
   }
   .skill-card-icon-wrap{
     width:100%;
-    height:56px;
+    height:48px;
     display:flex;
     align-items:center;
     justify-content:center;
-    margin-bottom:14px;
+    margin-bottom:10px;
   }
   .skill-card-icon{
     height:48px;
@@ -2457,10 +2460,11 @@
         desc: "Integrating a UR5 cobot with a Go!SCAN 3D sensor for automated metrology. Developing a full digital twin in 3DEXPERIENCE (DELMIA) for Offline Programming (OLP), collision validation, and ergonomic human-robot simulation. Handshake synchronized via a custom C# (.NET) API, achieving 0.100 mm scanning resolution.",
         tags: ["3DEXPERIENCE", "DELMIA", "Digital Twin", "UR5 Cobot", "C# .NET"],
         images: [
-          "./Project/UR5e.png",
-          "./Project/UR5e-2.png"
+          { src: "./Project/UR5e-CATIA-assembly.png", alt: "UR5e robot arm with the scanner and mounting components in CATIA." },
+          { src: "./Project/UR5e-CATIA-mount.png", alt: "Close-up of the mounting plate and scanner housing at the UR5e wrist." },
+          "./Project/UR5e.png"
         ],
-        image: "./Project/UR5e.png",
+        image: "./Project/UR5e-CATIA-assembly.png",
         imagePos: "center center",
         links: []
       },
@@ -2611,10 +2615,11 @@
         desc: "Intégration d'un cobot UR5 avec un capteur Go!SCAN 3D pour la métrologie automatisée. Développement d'un jumeau numérique sous 3DEXPERIENCE (DELMIA) pour la programmation hors ligne (OLP), la validation des collisions et l'ergonomie. Synchronisation via une API C# (.NET) sur mesure, atteignant une résolution de 0,100 mm.",
         tags: ["3DEXPERIENCE", "DELMIA", "Jumeau Numérique", "Cobot UR5", "C# .NET"],
         images: [
-          "./Project/UR5e.png",
-          "./Project/UR5e-2.png"
+          { src: "./Project/UR5e-CATIA-assembly.png", alt: "Bras UR5e avec le scanner et les pièces de fixation dans CATIA." },
+          { src: "./Project/UR5e-CATIA-mount.png", alt: "Vue rapprochée de la plaque de fixation et du boîtier du scanner au poignet de l’UR5e." },
+          "./Project/UR5e.png"
         ],
-        image: "./Project/UR5e.png",
+        image: "./Project/UR5e-CATIA-assembly.png",
         imagePos: "center center",
         links: []
       },
