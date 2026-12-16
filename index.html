@@ -550,6 +550,7 @@
     color:white;
   }
   #simulationDialog::backdrop{ background:rgba(0,0,0,.8); }
+  #simulationDialog:has(video[src$="picar-pro-demo.mp4"]){ width:min(94vw,45vh); }
   #simulationDialog video{ display:block; width:100%; max-height:80vh; }
   #simulationDialog button{
     display:block;
@@ -2573,6 +2574,8 @@
       },
       {
         title: "PiCar-Pro – Raspberry Pi Autonomous Mobile Robot",
+        video: "./Project/picar-pro-demo.mp4",
+        videoLabel: "Watch demo",
         image: "./Project/AdeepPi.jpg",
         imagePos: "center center",
         desc: "Explored and experimented with the PiCar-Pro mobile robotics platform powered by Raspberry Pi, focusing on its embedded hardware architecture and Python-based programming environment. Studied the integration of onboard sensors, motor-control components and camera-based perception capabilities for mobile robot applications. Investigated the platform's capabilities in obstacle avoidance, colour recognition, moving-object detection and line tracking, with an emphasis on understanding how sensor inputs and embedded software can support environmental interaction and autonomous behaviour.",
@@ -2730,6 +2733,8 @@
       },
       {
         title: "PiCar-Pro – Robot Mobile Autonome Raspberry Pi",
+        video: "./Project/picar-pro-demo.mp4",
+        videoLabel: "Voir la démo",
         image: "./Project/AdeepPi.jpg",
         imagePos: "center center",
         desc: "Exploration et expérimentation sur la plateforme de robotique mobile PiCar-Pro propulsée par Raspberry Pi, axées sur son architecture matérielle embarquée et son environnement de programmation en Python. Étude de l'intégration des capteurs embarqués, des composants de commande moteur et des capacités de perception par caméra pour des applications de robot mobile. Analyse des capacités d'évitement d'obstacles, de reconnaissance des couleurs, de détection d'objets en mouvement et de suivi de ligne, en mettant l'accent sur la manière dont les signaux des capteurs et le logiciel embarqué interagissent avec l'environnement pour générer un comportement autonome.",
@@ -3046,7 +3051,7 @@
           </div>
         ` : ''}
         <h3>${p.title}</h3>
-        ${p.video ? `<button type="button" class="simulation-trigger" aria-haspopup="dialog">▶ ${isFr ? 'Voir la simulation' : 'Watch simulation'}</button>` : ''}
+        ${p.video ? `<button type="button" class="simulation-trigger" aria-haspopup="dialog">▶ ${p.videoLabel || (isFr ? 'Voir la simulation' : 'Watch simulation')}</button>` : ''}
         <div class="proj-card-cta">
           <span class="proj-cta-label">${promptView}</span>
           <svg class="proj-cta-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
