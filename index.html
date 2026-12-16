@@ -481,6 +481,7 @@
     margin-bottom:18px;
     position:relative;
   }
+  #researchGrid .proj-card-media img[src="./Project/VisionFleet.webp"]{ object-fit:contain; }
   .proj-card-media:not(.proj-card-slider) img{
     width:100%;
     height:100%;
@@ -2383,6 +2384,24 @@
   const researchData = {
     en: [
       {
+        "title": "VisionFleet – Multi-Robot Path Planning (In progress)",
+        "desc": "I’m developing a warehouse simulation that turns a webcam or video feed into a top-down occupancy grid. YOLO11n detects objects on the tabletop, and four simulated robots use A* to plan routes around them. When another robot blocks a route, they wait or replan.",
+        "alt": "Four simulated robots following colour-coded paths around obstacles on a tabletop.",
+        "links": [
+          {
+            "label": "View on GitHub ↗",
+            "href": "https://github.com/Shubhu1-ai/VisionFleet_Robot_Tracking"
+          }
+        ],
+        "tags": [
+          "YOLO11n",
+          "OpenCV",
+          "A*",
+          "Python"
+        ],
+        "image": "./Project/VisionFleet.webp"
+      },
+      {
         "title": "Human–Pump Assembly: Digital Ergonomics",
         "desc": "I modelled a manual pump assembly task in DELMIA Ergonomics at Work, from entering the workstation to fastening four screws and returning the drill. The simulation comprised 14 activities over 186.38 seconds. With a 2.5 kg hand load, the assessed loaded postures scored 7/7 on RULA, compared with 4/7 for the unloaded push-button reach. The loaded postures warranted further investigation.",
         "tags": [
@@ -2518,6 +2537,24 @@
       }
     ],
     fr: [
+      {
+        "title": "VisionFleet – Planification de trajectoires multi-robots (En cours)",
+        "desc": "Je développe une simulation d’entrepôt qui transforme les images d’une webcam ou d’une vidéo en grille d’occupation vue de dessus. YOLO11n détecte les objets sur la table. Quatre robots simulés utilisent A* pour les contourner. Si un autre robot leur bloque le passage, ils attendent ou recalculent leur trajet.",
+        "alt": "Quatre robots simulés suivent des trajectoires colorées autour des obstacles sur une table.",
+        "links": [
+          {
+            "label": "Voir sur GitHub ↗",
+            "href": "https://github.com/Shubhu1-ai/VisionFleet_Robot_Tracking"
+          }
+        ],
+        "tags": [
+          "YOLO11n",
+          "OpenCV",
+          "A*",
+          "Python"
+        ],
+        "image": "./Project/VisionFleet.webp"
+      },
       {
         "title": "Assemblage manuel d’une pompe et ergonomie numérique",
         "desc": "J’ai simulé dans DELMIA Ergonomics at Work un montage de pompe, depuis l’entrée au poste jusqu’au rangement de la visseuse après le serrage de quatre vis. Les 14 activités durent au total 186,38 secondes. Les postures évaluées avec une charge de 2,5 kg en main ont obtenu un score RULA de 7/7, contre 4/7 pour le geste d’atteinte du bouton sans charge.",
@@ -2940,7 +2977,7 @@
           </div>
         ` : p.image ? `
           <div class="proj-card-media">
-            <img src="${p.image}" alt="${p.title}" style="${p.imagePos ? `object-position:${p.imagePos};` : ''}" loading="lazy">
+            <img src="${p.image}" alt="${p.alt || p.title}" style="${p.imagePos ? `object-position:${p.imagePos};` : ''}" loading="lazy">
           </div>
         ` : ''}
         <h3>${p.title}</h3>
