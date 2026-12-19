@@ -528,6 +528,10 @@
     user-select:none;
     -webkit-user-drag:none;
   }
+  .proj-card-media .card-slider-track img[src$="picar-pro-aruco.jpg"]{
+    object-fit:contain;
+    background:#101010;
+  }
   .proj-card-media .card-slider-track img[src*="UR5e-CATIA-"]{
     object-fit:contain;
     background:#e9eaec;
@@ -2480,7 +2484,7 @@
       {
         title: "PiCar-Pro – Raspberry Pi Autonomous Mobile Robot",
         video: "./Project/picar-pro-demo.mp4",
-        image: "./Project/AdeepPi.jpg",
+        images: [{ src: "./Project/picar-pro-aruco.jpg", alt: "PiCar-Pro camera view showing ArUco marker 1 outlined in green with its centre marked in red." }],
         imagePos: "center center",
         desc: "Explored and experimented with the PiCar-Pro mobile robotics platform powered by Raspberry Pi, focusing on its embedded hardware architecture and Python-based programming environment. Studied the integration of onboard sensors, motor-control components and camera-based perception capabilities for mobile robot applications. Investigated the platform's capabilities in obstacle avoidance, colour recognition, moving-object detection and line tracking, with an emphasis on understanding how sensor inputs and embedded software can support environmental interaction and autonomous behaviour.",
         tags: ["Raspberry Pi", "Python Programming", "Embedded Systems", "Mobile Robotics", "Sensor Integration", "Obstacle Detection"],
@@ -2656,7 +2660,7 @@
       {
         title: "PiCar-Pro – Robot Mobile Autonome Raspberry Pi",
         video: "./Project/picar-pro-demo.mp4",
-        image: "./Project/AdeepPi.jpg",
+        images: [{ src: "./Project/picar-pro-aruco.jpg", alt: "Vue de la caméra du PiCar-Pro avec le marqueur ArUco 1 encadré en vert et son centre indiqué en rouge." }],
         imagePos: "center center",
         desc: "Exploration et expérimentation sur la plateforme de robotique mobile PiCar-Pro propulsée par Raspberry Pi, axées sur son architecture matérielle embarquée et son environnement de programmation en Python. Étude de l'intégration des capteurs embarqués, des composants de commande moteur et des capacités de perception par caméra pour des applications de robot mobile. Analyse des capacités d'évitement d'obstacles, de reconnaissance des couleurs, de détection d'objets en mouvement et de suivi de ligne, en mettant l'accent sur la manière dont les signaux des capteurs et le logiciel embarqué interagissent avec l'environnement pour générer un comportement autonome.",
         tags: ["Raspberry Pi", "Programmation Python", "Systèmes Embarqués", "Robotique Mobile", "Intégration de Capteurs", "Détection d'Obstacles"],
